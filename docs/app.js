@@ -35,7 +35,7 @@
     const b = el('button', 'person');
     b.type = 'button';
     const who = el('span', 'who');
-    who.append(el('b', '', `${p.s} ${p.n}`.trim()), el('span', '', lifeText(p)));
+    who.append(el('b', '', `${p.s} ${p.n}`.trim()), el('span', '', lifeText(p)), el('span', 'where', rowById.get(p.r).place));
     const niche = el('span', 'niche', `Dãy ${p.r}`);
     niche.append(el('b', '', `Ô ${noText(p)}`));
     b.append(who, niche);
@@ -84,7 +84,7 @@
 
     if (!tokens.length && !row && !birth && !death) {
       found = [];
-      $('count').textContent = `Danh sách hiện có ${people.length.toLocaleString('vi-VN')} người.`;
+      $('count').textContent = `Danh sách hiện có ${people.length.toLocaleString('vi-VN')} người ở Tầng hầm. Khu Nhà Nguyện đang chờ thống kê.`;
       $('results').replaceChildren();
       $('more').hidden = true;
       return;
@@ -102,7 +102,7 @@
   }
   function showResults() {
     fill($('results'), found.slice(0, shown),
-      'Không tìm thấy ai. Thử gõ ít chữ hơn, ví dụ chỉ tên gọi và năm mất. Danh sách còn đang bổ sung, nên cũng có thể người thân chưa được nhập.');
+      'Không tìm thấy ai. Thử gõ ít chữ hơn, ví dụ chỉ tên gọi và năm mất. Danh sách mới có khu Tầng hầm và còn đang bổ sung, nên cũng có thể người thân chưa được nhập.');
     $('more').hidden = found.length <= shown;
   }
 
@@ -148,7 +148,7 @@
   function showRow(id) {
     const list = people.filter(p => p.r === id).sort((a, b) => a.o - b.o);
     document.querySelectorAll('#row-picker button').forEach(b => b.setAttribute('aria-pressed', b.dataset.row === id));
-    $('row-title').textContent = `Dãy ${id}: ${list.length} người`;
+    $('row-title').textContent = `${rowById.get(id).place}, Dãy ${id}: ${list.length} người`;
     fill($('row-list'), list);
   }
 
@@ -160,7 +160,7 @@
     $('d-name').textContent = p.n;
     $('d-birth').textContent = p.b || 'Chưa có';
     $('d-death').textContent = p.d || 'Chưa có';
-    $('d-row').textContent = `Dãy ${p.r}`;
+    $('d-row').textContent = `${rowById.get(p.r).place}, Dãy ${p.r}`;
     $('d-no').textContent = `Ô ${noText(p)}`;
     const cells = [];
     for (let i = 1; i <= rowById.get(p.r).size; i++) cells.push(el('i', i >= p.o && i <= p.e ? 'on' : '', i));

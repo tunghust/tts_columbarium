@@ -58,7 +58,7 @@ summary { cursor: pointer; padding: .5rem 0; font-weight: 500; color: var(--pine
 .person:hover { background: var(--card); }
 .who { flex: 1; min-width: 0; }
 .who b { display: block; font: 600 1.15rem/1.35 var(--serif); }
-.who span { color: var(--muted); font-size: .92rem; }
+.who span { display: block; color: var(--muted); font-size: .92rem; }
 /* The o: nhu tam bia tren o cot */
 .niche { flex: none; min-width: 92px; padding: .55rem .6rem .35rem; border-radius: 46px 46px 4px 4px; background: var(--pine); color: #fff; text-align: center; font-size: .8rem; line-height: 1.25; }
 .niche b { display: block; font-size: 1.15rem; color: var(--flame); font-variant-numeric: tabular-nums; }

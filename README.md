@@ -2,6 +2,8 @@
 
 Trang web tĩnh giúp tìm vị trí hài cốt thân nhân, xem ngày giỗ và xem danh sách theo dãy.
 
+Giáo xứ có hai khu: Tầng hầm và Nhà Nguyện, mỗi khu đều có các dãy A, B, C... Dữ liệu hiện tại là của Tầng hầm.
+
 - `docs/`: trang web (GitHub Pages phục vụ thư mục này)
 - `docs/data.js`: dữ liệu, được tạo tự động từ Excel, không sửa tay
 - `tools/build-data.ps1`: đọc Excel và tạo `docs/data.js`

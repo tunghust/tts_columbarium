@@ -102,7 +102,7 @@ foreach ($sheet in $wb.workbook.sheets.sheet) {
     }
     $head = @($c.Values | Where-Object { $_ -match '^DÃY\s' })
     if ($head) {
-      $row = [ordered]@{ id = ($head[0] -replace '^DÃY\s+', '').Trim(); area = $area; size = 0 }
+      $row = [ordered]@{ id = ($head[0] -replace '^DÃY\s+', '').Trim(); area = $area; place = 'Tầng hầm'; size = 0 }
       [void]$rows.Add($row)
       continue
     }
