@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Nhà Chờ Phục Sinh
  * Description: Trang tìm vị trí hài cốt thân nhân, ngày giỗ, tưởng nhớ (thắp nến, dâng hoa, cầu nguyện) và nhận yêu cầu cập nhật thông tin để quản trị viên duyệt.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: Giáo xứ Tân Thái Sơn
@@ -11,7 +11,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'NCPS_VERSION', '1.0.0' );
+define( 'NCPS_VERSION', '1.0.1' );
 define( 'NCPS_FILE', __FILE__ );
 define( 'NCPS_DIR', plugin_dir_path( __FILE__ ) );
 define( 'NCPS_URL', plugin_dir_url( __FILE__ ) );

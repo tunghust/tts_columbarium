@@ -1,5 +1,15 @@
 (() => {
   'use strict';
+
+  // Menu dien thoai va iPad cua giao dien web bao loi roi dung han khi trang dang xem khong co
+  // trong menu (khong co .current-menu-item). Khi do ta tu mo/dong menu thay cho giao dien.
+  document.addEventListener('click', e => {
+    if (!e.target.closest || !e.target.closest('.menu_mb_action')) return;
+    const menu = document.getElementById('main-menu');
+    if (!menu || menu.querySelector('.current-menu-item a')) return;
+    e.stopImmediatePropagation();
+    menu.style.maxHeight = menu.style.maxHeight ? '' : `${menu.scrollHeight}px`;
+  }, true);
   const cfg = window.NCPS;
   const host = document.getElementById('ncps');
   if (!cfg || !host) return;
