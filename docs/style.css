@@ -1,0 +1,109 @@
+:root {
+  --pine: #163b3a;
+  --pine-2: #235251;
+  --flame: #e9b44c;
+  --ink: #1d2b2a;
+  --muted: #56666a;
+  --stone: #eef1ee;
+  --card: #ffffff;
+  --line: #cfd8d3;
+  --serif: "Lora", Cambria, "Times New Roman", serif;
+  --sans: "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { font-size: 18px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--stone); color: var(--ink); font: 400 1rem/1.6 var(--sans); }
+h1, h2 { font-family: var(--serif); font-weight: 600; line-height: 1.25; margin: 0; }
+h2 { font-size: 1.4rem; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--flame); outline-offset: 2px; }
+
+/* Buc tuong o cot: hinh nen dau trang */
+.hero { position: relative; overflow: hidden; background: var(--pine); color: #fff; }
+.wall { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(auto-fill, 58px); grid-auto-rows: 72px; gap: 8px; padding: 8px; justify-content: center; }
+.wall i { border-radius: 29px 29px 3px 3px; background: #1b4544; }
+.wall i.lit { background: radial-gradient(circle at 50% 72%, #e9b44c 0 5px, #9c7a3a 6px, #3d5a48 26px, #1b4544 44px); }
+.hero-text { position: relative; max-width: 960px; margin: 0 auto; padding: 3rem 1.25rem 3.25rem; }
+.hero-text::before { content: ""; position: absolute; inset: 0 -4rem; background: radial-gradient(closest-side, var(--pine) 55%, transparent); }
+.hero-text > * { position: relative; text-align: center; }
+.parish { margin: 0 0 .25rem; font-weight: 500; color: var(--flame); }
+h1 { font-size: clamp(2.1rem, 7vw, 3.4rem); }
+blockquote { margin: 1rem auto 0; max-width: 34em; font: italic 500 1.05rem/1.6 var(--serif); }
+cite { font: 400 .9rem var(--sans); white-space: nowrap; color: #c9d8d2; }
+
+.tabs { position: sticky; top: 0; z-index: 2; display: flex; justify-content: center; background: var(--card); border-bottom: 1px solid var(--line); }
+.tabs button { flex: 0 1 220px; min-height: 56px; padding: .4rem .6rem; border: 0; border-bottom: 4px solid transparent; background: none; font-weight: 500; }
+.tabs button[aria-selected="true"] { border-color: var(--flame); color: var(--pine); font-weight: 600; }
+
+main { max-width: 860px; margin: 0 auto; padding: 1.75rem 1.25rem 3rem; min-height: 50vh; }
+form#search > label { display: block; font-weight: 600; margin-bottom: .4rem; }
+.searchbox { display: flex; gap: .5rem; }
+.searchbox input { flex: 1; min-width: 0; font-size: 1.15rem; }
+input, select { min-height: 52px; padding: .4rem .9rem; border: 1.5px solid #8fa19b; border-radius: 6px; background: var(--card); }
+.searchbox button, .more, #copy, .daybar button { min-height: 52px; padding: .4rem 1.1rem; border: 1.5px solid var(--pine); border-radius: 6px; background: transparent; color: var(--pine); font-weight: 600; }
+.searchbox button:hover, .more:hover, #copy:hover, .daybar button:hover { background: var(--pine); color: #fff; }
+.hint { color: var(--muted); font-size: .88rem; margin: .5rem 0; }
+summary { cursor: pointer; padding: .5rem 0; font-weight: 500; color: var(--pine-2); }
+.filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .8rem; }
+.filters label { font-size: .9rem; font-weight: 500; }
+.filters input, .filters select { display: block; width: 100%; }
+.count { margin: 1.25rem 0 .5rem; color: var(--muted); }
+
+.people { list-style: none; margin: 0; padding: 0; }
+.people:not(:empty) { border-top: 1px solid var(--line); }
+.people li { border-bottom: 1px solid var(--line); }
+.person { display: flex; align-items: center; gap: 1rem; width: 100%; padding: .8rem .5rem; border: 0; background: none; text-align: left; }
+.person:hover { background: var(--card); }
+.who { flex: 1; min-width: 0; }
+.who b { display: block; font: 600 1.15rem/1.35 var(--serif); }
+.who span { color: var(--muted); font-size: .92rem; }
+/* The o: nhu tam bia tren o cot */
+.niche { flex: none; min-width: 92px; padding: .55rem .6rem .35rem; border-radius: 46px 46px 4px 4px; background: var(--pine); color: #fff; text-align: center; font-size: .8rem; line-height: 1.25; }
+.niche b { display: block; font-size: 1.15rem; color: var(--flame); font-variant-numeric: tabular-nums; }
+.empty { padding: 1.5rem 0; }
+.more { display: block; margin: 1.25rem auto 0; }
+
+.daybar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; text-align: center; }
+.daybar button { font-size: 1.6rem; line-height: 1; width: 56px; flex: none; padding: 0; }
+.pick { display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .5rem; margin-top: .5rem; font-size: .9rem; color: var(--muted); }
+.pick input { min-height: 44px; }
+.prayer { margin: 1.75rem auto; max-width: 32em; text-align: center; font: italic 500 1.1rem/1.65 var(--serif); }
+#month-title { margin-top: 2.25rem; margin-bottom: .6rem; }
+
+.rowgroup { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem; margin-bottom: .9rem; }
+.rowgroup h3 { flex: 0 0 4.2rem; margin: 0; font-size: 1rem; }
+.rowgroup div { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+.rowgroup button { min-width: 52px; min-height: 44px; padding: 0 .7rem; border: 1px solid #8fa19b; border-radius: 6px; background: var(--card); }
+.rowgroup button[aria-pressed="true"] { background: var(--pine); border-color: var(--pine); color: #fff; }
+#row-title { scroll-margin-top: 80px; margin: 1.75rem 0 .75rem; }
+
+footer { background: var(--pine); color: #dbe6e1; text-align: center; padding: 1.5rem 1.25rem; font-size: .9rem; }
+footer p { margin: .2rem 0; }
+
+dialog { width: min(540px, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); padding: 1.6rem; border: 0; border-radius: 10px; color: var(--ink); background: var(--card); }
+dialog::backdrop { background: rgb(13 33 32 / .7); }
+dialog h2 { font-size: 1.6rem; padding-right: 2.5rem; }
+.saint { margin: 0; color: var(--muted); padding-right: 2.5rem; }
+.close { position: absolute; top: .8rem; right: .8rem; width: 48px; height: 48px; border: 0; border-radius: 6px; background: none; font-size: 1.8rem; line-height: 1; }
+.close:hover { background: var(--stone); }
+dl { display: flex; gap: 2.5rem; margin: 1rem 0; }
+dt { font-size: .88rem; color: var(--muted); }
+dd { margin: 0; font-weight: 600; }
+.place { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 1rem; padding: .8rem 1rem; border-radius: 6px; background: var(--pine); color: #fff; font-size: 1.15rem; }
+.place strong { font-size: 1.7rem; color: var(--flame); }
+.strip { display: flex; flex-wrap: wrap; gap: 4px; margin: .5rem 0 1.25rem; }
+.strip i { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 16px 16px 3px 3px; background: var(--stone); font: 400 .72rem var(--sans); color: var(--muted); }
+.strip i.on { background: var(--flame); color: var(--ink); font-weight: 600; }
+
+@media (max-width: 560px) {
+  html { font-size: 17px; }
+  .hero-text { padding: 2rem 1.25rem 2.25rem; }
+  .tabs button { flex: 1; font-size: .92rem; }
+  .person { gap: .7rem; padding-inline: 0; }
+  .niche { min-width: 82px; }
+}
+@media print {
+  .tabs, .hero .wall, form, .more, footer, .daybar button, .pick { display: none; }
+}
