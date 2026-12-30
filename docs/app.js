@@ -166,6 +166,8 @@
     for (let i = 1; i <= rowById.get(p.r).size; i++) cells.push(el('i', i >= p.o && i <= p.e ? 'on' : '', i));
     $('d-strip').replaceChildren(...cells);
     $('copy').textContent = 'Sao chép liên kết';
+    $('d-msg').textContent = '';
+    showReactions();
     $('detail').showModal();
   }
   $('detail').addEventListener('click', e => { if (e.target === $('detail')) $('detail').close(); });
@@ -178,6 +180,39 @@
       window.prompt('Sao chép liên kết này:', url);
     }
   });
+
+  /* ---------- Thap nen, dang hoa, cau nguyen ---------- */
+  // Chi luu trong trinh duyet cua nguoi xem, khong gui di dau
+  const ACTIONS = [['nen', '🕯️', 'Thắp nến'], ['hoa', '💐', 'Dâng hoa'], ['cau', '🙏', 'Cầu nguyện']];
+  const STORE = 'ncps-tuong-nho';
+  const dayKey = `${today.getFullYear()}-${pad(today.getMonth() + 1)}-${pad(today.getDate())}`;
+  let mine = {}; // "ma o + ten | loai" -> { n: so lan, day: ngay gan nhat }
+  try { mine = JSON.parse(localStorage.getItem(STORE)) || {}; } catch { /* trinh duyet chan luu tru */ }
+
+  function showReactions(focusType) {
+    const key = `${current.code} ${current.s} ${current.n}`;
+    $('d-react').replaceChildren(...ACTIONS.map(([type, icon, label]) => {
+      const id = `${key}|${type}`;
+      const past = mine[id] || { n: 0, day: '' };
+      const done = past.day === dayKey;
+      const b = el('button', done ? 'done' : '');
+      b.type = 'button';
+      b.setAttribute('aria-disabled', done);
+      const i = el('span', 'icon', icon);
+      i.setAttribute('aria-hidden', 'true');
+      b.append(i, el('span', '', label));
+      if (past.n) b.append(el('small', '', `${past.n} lần`));
+      b.addEventListener('click', () => {
+        if (done) return;
+        mine[id] = { n: past.n + 1, day: dayKey };
+        try { localStorage.setItem(STORE, JSON.stringify(mine)); } catch { /* nhu tren */ }
+        $('d-msg').textContent = 'Đã ghi nhớ trên máy này. Ngày mai có thể thực hiện lại.';
+        showReactions(type);
+      });
+      return b;
+    }));
+    if (focusType) $('d-react').children[ACTIONS.findIndex(a => a[0] === focusType)].focus();
+  }
 
   /* ---------- Chuyen muc ---------- */
   function showTab(name) {

@@ -24,3 +24,7 @@ Quy tắc: chỉ những dòng có dấu ✞ (hoặc không có dấu nhưng có
 ## Deploy bằng GitHub Pages
 
 Settings → Pages → Source: *Deploy from a branch* → Branch: `main`, thư mục `/docs` → Save.
+
+## Thắp nến, Dâng hoa, Cầu nguyện
+
+Các lượt này chỉ lưu trong trình duyệt của từng người xem (localStorage), không gửi đi đâu và không dùng dịch vụ lưu trữ nào. Vì vậy người này không thấy lượt của người khác, và xóa dữ liệu trình duyệt thì số lần cũng mất.
