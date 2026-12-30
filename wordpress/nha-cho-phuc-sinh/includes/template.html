@@ -1,0 +1,115 @@
+<div class="page">
+<div class="hero">
+  <div class="wall" id="wall" aria-hidden="true"></div>
+  <div class="hero-text">
+    <p class="parish">Giáo xứ Tân Thái Sơn</p>
+    <h1>Nhà Chờ Phục Sinh</h1>
+    <blockquote>“Chính Thầy là sự sống lại và là sự sống. Ai tin vào Thầy, thì dù đã chết, cũng sẽ được sống.” <cite>Ga 11,25</cite></blockquote>
+  </div>
+</div>
+
+<nav class="tabs" role="tablist" aria-label="Chọn mục">
+  <button role="tab" id="tab-tim" aria-controls="p-tim" data-tab="tim">Tìm vị trí</button>
+  <button role="tab" id="tab-gio" aria-controls="p-gio" data-tab="gio">Ngày giỗ</button>
+  <button role="tab" id="tab-day" aria-controls="p-day" data-tab="day">Theo dãy</button>
+</nav>
+
+<div class="main">
+
+  <section id="p-tim" role="tabpanel" aria-labelledby="tab-tim" hidden>
+    <form id="search" role="search">
+      <label for="q">Tên người thân</label>
+      <div class="searchbox">
+        <input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="nguyen luong 1927">
+        <button type="button" id="clear">Xóa</button>
+      </div>
+      <p class="hint">Gõ có dấu hay không dấu đều được. Có thể thêm tên thánh, năm sinh, năm mất hoặc mã ô như AA-18.</p>
+      <details id="filters">
+        <summary>Lọc thêm</summary>
+        <div class="filters">
+          <label id="place-filter" hidden>Khu <select id="f-place"><option value="">Tất cả</option></select></label>
+          <label>Dãy <select id="f-row"><option value="">Tất cả</option></select></label>
+          <label>Năm sinh <input id="f-birth" inputmode="numeric" placeholder="1930 hoặc 1930-1940"></label>
+          <label>Năm mất <input id="f-death" inputmode="numeric" placeholder="2010 hoặc 2010-2020"></label>
+        </div>
+      </details>
+    </form>
+    <p class="count" id="count" aria-live="polite"></p>
+    <ul class="people" id="results"></ul>
+    <button class="more" id="more" hidden>Xem thêm</button>
+  </section>
+
+  <section id="p-gio" role="tabpanel" aria-labelledby="tab-gio" hidden>
+    <div class="daybar">
+      <button type="button" id="prev" aria-label="Ngày trước">‹</button>
+      <div>
+        <h2 id="day-title"></h2>
+        <label class="pick">Chọn ngày khác <input type="date" id="date"></label>
+      </div>
+      <button type="button" id="next" aria-label="Ngày sau">›</button>
+    </div>
+    <ul class="people" id="day-list"></ul>
+    <p class="prayer">Lạy Chúa, xin cho các linh hồn được nghỉ yên muôn đời, và cho ánh sáng ngàn thu chiếu soi trên các linh hồn ấy. Amen.</p>
+    <h2 id="month-title"></h2>
+    <ul class="people compact" id="month-list"></ul>
+    <p class="hint" id="day-note"></p>
+  </section>
+
+  <section id="p-day" role="tabpanel" aria-labelledby="tab-day" hidden>
+    <p class="hint" id="row-note"></p>
+    <div id="row-picker"></div>
+    <h2 id="row-title"></h2>
+    <ul class="people" id="row-list"></ul>
+  </section>
+</div>
+
+<div class="foot">
+  <p>Giáo xứ Tân Thái Sơn · Danh sách cập nhật ngày <span id="updated"></span></p>
+  <p>Danh sách còn đang bổ sung. Nếu thấy thông tin thiếu hoặc sai, xin mở tên người thân và bấm “Cập nhật thông tin”.</p>
+</div>
+
+<dialog id="detail" aria-labelledby="d-name">
+  <form method="dialog"><button class="close" aria-label="Đóng">×</button></form>
+  <div id="view">
+  <p class="saint" id="d-saint"></p>
+  <h2 id="d-name"></h2>
+  <dl>
+    <div><dt>Sinh</dt><dd id="d-birth"></dd></div>
+    <div><dt>Mất</dt><dd id="d-death"></dd></div>
+  </dl>
+  <div class="place"><span id="d-row"></span><strong id="d-no"></strong></div>
+  <p class="hint">Thứ tự ô trong dãy, theo sổ của giáo xứ. Đây không phải sơ đồ thực tế.</p>
+  <div class="strip" id="d-strip" aria-hidden="true"></div>
+  <div class="react" id="d-react" role="group" aria-label="Tưởng nhớ"></div>
+  <p class="hint" id="d-msg" aria-live="polite"></p>
+  <div class="actions">
+    <button type="button" id="edit-open">Cập nhật thông tin</button>
+    <button type="button" id="copy">Sao chép liên kết</button>
+  </div>
+  </div>
+  <form id="edit" hidden novalidate>
+    <h2 id="e-title">Cập nhật thông tin</h2>
+    <p class="hint" id="e-who"></p>
+    <p class="hint">Xin sửa phần chưa đúng rồi gửi. Giáo xứ sẽ xem và duyệt trước khi thông tin mới hiện trên trang.</p>
+    <label>Tên thánh <input id="e-saint" maxlength="100" autocomplete="off"></label>
+    <label>Họ và tên <input id="e-name" maxlength="190" autocomplete="off"></label>
+    <div class="pair">
+      <label>Ngày hoặc năm sinh <input id="e-birth" maxlength="50" autocomplete="off" placeholder="1930"></label>
+      <label>Ngày hoặc năm mất <input id="e-death" maxlength="50" autocomplete="off" placeholder="24.12.2018"></label>
+      <label>Dãy <select id="e-row"></select></label>
+      <label>Ô số <input id="e-cell" inputmode="numeric" maxlength="3" autocomplete="off"></label>
+    </div>
+    <label>Ghi chú thêm <textarea id="e-note" maxlength="2000"></textarea></label>
+    <h3>Người gửi</h3>
+    <p class="hint">Chỉ người quản trị của giáo xứ xem được phần này, để hỏi lại khi cần.</p>
+    <label>Tên của bạn <input id="e-sender" maxlength="190" autocomplete="name"></label>
+    <label>Số điện thoại hoặc email <input id="e-contact" maxlength="190" autocomplete="tel"></label>
+    <label class="trap" aria-hidden="true">Website <input id="e-website" tabindex="-1" autocomplete="off"></label>
+    <p id="e-msg" role="status"></p>
+    <div class="actions">
+      <button type="submit" class="primary" id="e-send">Gửi yêu cầu</button>
+      <button type="button" id="e-cancel">Quay lại</button>
+    </div>
+  </form>
+</dialog>
+</div>

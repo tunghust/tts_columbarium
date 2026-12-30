@@ -1,0 +1,15 @@
+a.ncps-banner {
+  display: flex; flex-direction: column; justify-content: center; box-sizing: border-box;
+  aspect-ratio: 1056 / 444; width: 100%; padding: 4% 4% 4% 34%; border-radius: 12px; overflow: hidden;
+  color: #fff; text-decoration: none; line-height: 1.35;
+  background: #163b3a url("banner.svg") left center / auto 100% no-repeat;
+}
+a.ncps-banner:hover, a.ncps-banner:focus { color: #fff; background-color: #235251; }
+a.ncps-banner:focus-visible { outline: 3px solid #e9b44c; outline-offset: 2px; }
+.ncps-banner-name { font: 600 23px/1.2 "Lora", Cambria, "Times New Roman", serif; color: #f3cd80; }
+.ncps-banner-text { margin-top: 6px; font: 500 13.5px/1.45 "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif; }
+@media (min-width: 420px) and (max-width: 849px) {
+  a.ncps-banner { aspect-ratio: auto; min-height: 150px; }
+  .ncps-banner-name { font-size: 30px; }
+  .ncps-banner-text { font-size: 16px; }
+}
