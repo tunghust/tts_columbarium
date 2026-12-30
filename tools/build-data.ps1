@@ -81,9 +81,13 @@ foreach ($sheet in $wb.workbook.sheets.sheet) {
   [xml]$ws = Read-Part "xl/$target"
 
   # O gop trong cot ten: mot nguoi chiem nhieu o
-  $span = @{}
+  $span = @{}; $covered = @{}
   foreach ($mc in @($ws.worksheet.mergeCells.mergeCell)) {
-    if ($mc.ref -match '^B(\d+):B(\d+)$') { $span[[int]$Matches[1]] = [int]$Matches[2] }
+    if ($mc.ref -match '^B(\d+):B(\d+)$') {
+      $from = [int]$Matches[1]; $to = [int]$Matches[2]
+      $span[$from] = $to
+      ($from + 1)..$to | ForEach-Object { $covered[$_] = $true }
+    }
   }
 
   $row = $null
@@ -114,7 +118,7 @@ foreach ($sheet in $wb.workbook.sheets.sheet) {
     $note = [string]$c.E
 
     if (-not $name) {
-      if ($note -eq $cross) { Add-Issue $code '' 'Có dấu ✞ nhưng chưa có tên' }
+      if ($note -eq $cross -and -not $covered[[int]$r.r]) { Add-Issue $code '' 'Có dấu ✞ nhưng chưa có tên' }
       continue
     }
     if ($note -ne $cross) {
